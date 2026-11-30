@@ -1,0 +1,6 @@
+@nexus_flow_HostAddress = http://localhost:5049
+
+GET {{nexus_flow_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
