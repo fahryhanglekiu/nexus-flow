@@ -1,33 +1,19 @@
-using Microsoft.EntityFrameworkCore;
-using System.ComponentModel.DataAnnotations;
-using System.Runtime.CompilerServices;
+using nexus_flow.Entities.Enums;
 
 namespace nexus_flow.Entities;
 
-[Index(nameof(Email), IsUnique = true)]
 public class User
 {
-    [Key]
-    public Guid Id { get; set; }
-    
-    [Required]
-    public string? Email { get; set; }
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public string Email { get; set; } = string.Empty;
+    public string FullName { get; set; } = string.Empty;
+    public string PasswordHash { get; set; } = string.Empty;
+    public UserRole Role { get; set; } = UserRole.Customer;
 
-    [Required]
-    public string? FullName { get; set; }
-    
-    public string? PasswordHash { get; set; }
-
-    [Required]
-    public string? Role { get; set; }
-
-    //Todo: Add constraint >= 0 on the controller (can't have negative value)
-    [Required]
-    public decimal CreditBalance { get; set; }
+    public decimal CreditBalance { get; set; } = 0m;
 
     public string? RefreshToken { get; set; }
-    
-    public string? RefreshTokenExpiry { get; set; }
-    
-    public DateTime CreatedAt { get; set; }
+    public DateTime? RefreshTokenExpiry { get; set; }
+
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
