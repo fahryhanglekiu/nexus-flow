@@ -6,8 +6,11 @@ public class Order
 {
     public Guid Id { get; set; } = Guid.NewGuid();
     public string OrderNumber { get; set; } = string.Empty;
-    public Guid CustomerId { get; set; }
-    public OrderStatus OrderStatus { get; set; } =  OrderStatus.Pending;
+    
+    public Guid UserId { get; set; }
+    public User User { get; set; } = null!;
+    
+    public OrderStatus OrderStatus { get; set; } = OrderStatus.Pending;
     public decimal TotalAmount { get; set; }
     public string? IdempotencyKey { get; set; }
     public string Notes { get; set; } = string.Empty;
