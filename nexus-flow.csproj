@@ -23,9 +23,9 @@
     </ItemGroup>
 
     <ItemGroup>
+      <Folder Include="Data\Repositories\" />
       <Folder Include="DTOs\" />
       <Folder Include="Exceptions\" />
-      <Folder Include="Repositories\" />
       <Folder Include="Services\" />
       <Folder Include="Validators\" />
     </ItemGroup>
