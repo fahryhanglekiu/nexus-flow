@@ -1,43 +1,41 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using nexus_flow.DTOs.Auth;
+using nexus_flow.Services;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace nexus_flow.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
-    public class AuthController : ControllerBase
+    [Route("api/auth")]
+    public class AuthController(IAuthService authService) : ControllerBase
     {
-        // GET: api/<ValuesController>
-        [HttpGet]
-        public IEnumerable<string> Get()
+        [HttpPost("register")]
+        [AllowAnonymous]
+        public async Task<ActionResult<AuthResponse>> Register([FromBody] RegisterRequest request, 
+            CancellationToken cancellationToken)
         {
-            return new string[] { "value1", "value2" };
+            var response = await authService.RegisterAsync(request, cancellationToken);
+            return StatusCode(StatusCodes.Status201Created, response);
         }
-
-        // GET api/<ValuesController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
+        
+        [HttpPost("login")]
+        [AllowAnonymous]
+        public async Task<ActionResult<AuthResponse>> Login([FromBody] LoginRequest request, 
+            CancellationToken cancellationToken)
         {
-            return "value";
+            var response = await authService.LoginAsync(request, cancellationToken);
+            return Ok(response);
         }
-
-        // POST api/<ValuesController>
-        [HttpPost]
-        public void Post([FromBody] string value)
+        
+        [HttpPost("refresh")]
+        [AllowAnonymous]
+        public async Task<ActionResult<AuthResponse>> Refresh([FromBody] RefreshTokenRequest request, 
+            CancellationToken cancellationToken)
         {
-        }
-
-        // PUT api/<ValuesController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<ValuesController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
+            var response = await authService.RefreshTokenAsync(request, cancellationToken);
+            return Ok(response);
         }
     }
 }
