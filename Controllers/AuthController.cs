@@ -3,8 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using nexus_flow.DTOs.Auth;
 using nexus_flow.Services;
 
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-
 namespace nexus_flow.Controllers
 {
     [ApiController]

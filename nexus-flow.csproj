@@ -28,7 +28,6 @@
 
     <ItemGroup>
       <Folder Include="Data\Repositories\" />
-      <Folder Include="Validators\" />
     </ItemGroup>
 
 </Project>

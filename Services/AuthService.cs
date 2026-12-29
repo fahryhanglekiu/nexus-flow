@@ -3,6 +3,7 @@ using nexus_flow.Data;
 using nexus_flow.DTOs.Auth;
 using nexus_flow.Entities;
 using nexus_flow.Entities.Enums;
+using nexus_flow.Exceptions;
 
 namespace nexus_flow.Services;
 
@@ -18,7 +19,7 @@ public class AuthService(
         var emailExist = await context.Users.AnyAsync(x => x.Email == normalizedEmail, cancellationToken);
         
         if(emailExist)
-            throw new InvalidOperationException("Email already exists");
+            throw new ConflictException("Email already exists");
 
         var user = new User()
         {
